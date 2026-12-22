@@ -1,322 +1,334 @@
 import { mountPage, ICONS } from '../shell.js';
-import { DISCIPLINES, COACHES, MEDIA_GALLERY, PRICING_DATA } from '../../data/siteData.js';
-import { CLUB_CONFIG } from '../../config/integrations.js';
+import { COACHES, SCHEDULE_ITEMS, PRICING_DATA } from '../../data/siteData.js';
+import { CLUB_CONFIG, buildPlanWhatsAppUrl } from '../../config/integrations.js';
+
+let activeHubTab = 'overview';
+let activePricingDisc = 'mma';
+
+function renderHubPanel(lang) {
+  const isAr = lang === 'ar';
+
+  if (activeHubTab === 'schedule') {
+    return `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${isAr ? 'البرنامج والمدرب' : 'Class & Coach'}</th>
+              <th>${isAr ? 'الفئة العمرية' : 'Age'}</th>
+              <th>${isAr ? 'الأيام' : 'Days'}</th>
+              <th>${isAr ? 'الوقت' : 'Time'}</th>
+              <th>${isAr ? 'النظام' : 'Track'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${SCHEDULE_ITEMS.map(
+              (item) => `
+              <tr>
+                <td>
+                  <strong>${item.title[lang]}</strong>
+                  <div class="subtle" style="font-size: 0.8rem;">${item.coach[lang]}</div>
+                </td>
+                <td><span class="age-tag tabular-nums">${item.age[lang]}</span></td>
+                <td class="muted">${item.days[lang]}</td>
+                <td class="tabular-nums ltr-isolate" style="font-weight: 600;">${isAr ? item.timeAr : item.time}</td>
+                <td class="subtle" style="font-size: 0.84rem;">${item.frequency[lang]}</td>
+              </tr>
+            `
+            ).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="inline-note-bar">
+        <span>${isAr ? 'رجال وأولاد فقط · يوم الجمعة إجازة أسبوعية.' : 'Men & Boys only · Friday closed.'}</span>
+        <a class="text-link" href="./programs.html">${isAr ? 'تصفية الجدول والأسعار بالكامل' : 'Open Full Schedule & Filters'}</a>
+      </div>
+    `;
+  }
+
+  if (activeHubTab === 'pricing') {
+    const track = PRICING_DATA[activePricingDisc];
+    return `
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+        <div class="filter-pills">
+          <button type="button" id="hub-price-mma" class="pill-btn ${activePricingDisc === 'mma' ? 'is-active' : ''}" data-hub-price="mma">
+            ${isAr ? 'الفنون القتالية (MMA · مصارعة · BJJ)' : 'Martial Arts (MMA · Wrestling · BJJ)'}
+          </button>
+          <button type="button" id="hub-price-boxing" class="pill-btn ${activePricingDisc === 'boxing' ? 'is-active' : ''}" data-hub-price="boxing">
+            ${isAr ? 'الملاكمة (Boxing)' : 'Boxing'}
+          </button>
+        </div>
+        <span class="subtle" style="font-size: 0.84rem;">${isAr ? '3 أيام مرنة يحددها المتدرب، أو 6 أيام أسبوعياً' : 'Flexible 3 days/wk or 6 days/wk'}</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${isAr ? 'الباقة' : 'Plan'}</th>
+              <th>${isAr ? 'المدة' : 'Duration'}</th>
+              <th>${isAr ? '3 أيام / أسبوع (مرنة)' : '3 Days / Week'}</th>
+              <th>${isAr ? '6 أيام / أسبوع' : '6 Days / Week'}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${track.tiers
+              .map(
+                (tier) => `
+              <tr>
+                <td>
+                  <strong>${tier.name[lang]}</strong>
+                  ${tier.badge ? `<span class="tier-popular">${tier.badge[lang]}</span>` : ''}
+                </td>
+                <td class="muted">${tier.duration[lang]}</td>
+                <td class="price-cell">${tier.price3.toLocaleString('en-US')} <small>${isAr ? 'ر.س' : 'SAR'}</small></td>
+                <td class="price-cell">${tier.price6.toLocaleString('en-US')} <small>${isAr ? 'ر.س' : 'SAR'}</small></td>
+                <td style="text-align: end;">
+                  <a class="btn btn--outline btn--sm" href="${buildPlanWhatsAppUrl({
+                    planTitle: isAr ? `باقة ${tier.name.ar} - ${track.label.ar}` : `${tier.name.en} - ${track.label.en}`,
+                    lang,
+                  })}" target="_blank" rel="noopener noreferrer">
+                    ${isAr ? 'اشترك' : 'Join'}
+                  </a>
+                </td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inline-note-bar">
+        <span>
+          <strong style="color: var(--color-ink);">${isAr ? 'التدريب الشخصي:' : 'Personal Training:'}</strong>
+          ${isAr ? 'حسب التنسيق مع النادي أو المدرب.' : 'By direct arrangement with club or coach.'}
+        </span>
+        <div class="bnpl-pills">
+          <span class="subtle">${isAr ? 'متاح عبر:' : 'Available via:'}</span>
+          <span class="bnpl-tag">Tabby · تابي</span>
+          <span class="bnpl-tag">Tamara · تمارا</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // Default Tab: Consolidated Programs + Training System + Coaches in ONE glance
+  return `
+    <div class="hub-overview-grid">
+      <div>
+        <h3 class="heading-sm" style="margin-bottom: 12px;">${isAr ? 'الرياضات ونظام التدريب' : 'Disciplines & Training System'}</h3>
+        <ul class="clean-list">
+          <li>
+            <span class="clean-list__title">${isAr ? 'الفنون القتالية المختلطة (MMA)' : 'Mixed Martial Arts (MMA)'}</span>
+            <span class="clean-list__sub">${isAr ? 'قتال وقوفي + إسقاطات + تحكم أرضي' : 'Striking, takedowns & ground control'}</span>
+          </li>
+          <li>
+            <span class="clean-list__title">${isAr ? 'الملاكمة (Boxing)' : 'Technical Boxing'}</span>
+            <span class="clean-list__sub">${isAr ? 'الوقفة، الدفاع، الأكياس والميتس' : 'Footwork, defense, bag & mitt work'}</span>
+          </li>
+          <li>
+            <span class="clean-list__title">${isAr ? 'المصارعة والجوجيتسو (BJJ No-Gi)' : 'Wrestling & BJJ No-Gi'}</span>
+            <span class="clean-list__sub">${isAr ? 'قوة وظيفية وسيطرة بدون بدلة' : 'Takedowns & submission grappling'}</span>
+          </li>
+          <li>
+            <span class="clean-list__title">${isAr ? 'نظام التدريب الجماعي' : 'Group Training Tracks'}</span>
+            <span class="clean-list__sub">${isAr ? '3 أيام مرنة حسب تفرغك أو 6 أيام / أسبوع' : 'Flexible 3 days/wk or intensive 6 days/wk'}</span>
+          </li>
+          <li>
+            <span class="clean-list__title">${isAr ? 'التدريب الشخصي (1-on-1)' : 'Personal Training (1-on-1)'}</span>
+            <span class="clean-list__sub">${isAr ? 'حسب التنسيق مع النادي أو المدرب' : 'By arrangement with club or coach'}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="heading-sm" style="margin-bottom: 12px;">${isAr ? 'المدربون' : 'Head Coaches'}</h3>
+        <div class="coach-strip">
+          ${COACHES.map(
+            (c) => `
+            <div class="coach-mini">
+              <div class="coach-mini__head">
+                <strong style="font-size: 1rem;">${c.name[lang]}</strong>
+                <span class="coach-mini__role">${c.id === 'raed' ? (isAr ? 'فنون قتالية' : 'MMA') : (isAr ? 'ملاكمة' : 'Boxing')}</span>
+              </div>
+              <p class="muted" style="margin: 0 0 8px; font-size: 0.86rem; line-height: 1.6;">${c.bio[lang]}</p>
+              <div class="subtle" style="font-size: 0.78rem;">${c.groups[lang]}</div>
+            </div>
+          `
+          ).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-note-bar">
+      <div class="bnpl-pills">
+        <span class="subtle">${isAr ? 'يتوفر الاشتراك عبر:' : 'Installments via:'}</span>
+        <span class="bnpl-tag">Tabby · تابي</span>
+        <span class="bnpl-tag">Tamara · تمارا</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <a class="text-link" href="./store.html">${isAr ? 'منتجات النادي (قلافز وشنكار)' : 'Club Pro Shop'}</a>
+        <a class="text-link" href="./about.html">${isAr ? 'صفحة النادي والمرافق' : 'About & Media'}</a>
+      </div>
+    </div>
+  `;
+}
 
 function renderHome(lang) {
   const isAr = lang === 'ar';
 
   return `
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__media">
-        <img src="./images/hero-arena.jpg" alt="${isAr ? 'صالة نادي وارير كلوب للملاكمة والفنون القتالية في سيهات' : 'Warrior Club Boxing and MMA Arena in Saihat'}" />
-      </div>
-      <div class="hero__scrim"></div>
-
-      <div class="container hero__content">
-        <div class="hero__grid">
+    <!-- BLOCK 1: CRISP WHITE EDITORIAL HERO + CLEAN PHOTOGRAPHY STAGE -->
+    <section class="editorial-hero">
+      <div class="container">
+        <div class="editorial-hero__top">
           <div>
-            <div class="eyebrow">${isAr ? 'سيهات · المنطقة الشرقية · رجال وأولاد فقط' : 'SAIHAT · EASTERN PROVINCE · MEN & BOYS ONLY'}</div>
+            <div class="meta-line" style="margin-bottom: 14px;">
+              <span class="gold-dot"></span>
+              <span>${isAr ? 'سيهات · المنطقة الشرقية · رجال وأولاد فقط (5 – 18+ سنة)' : 'Saihat, Eastern Province · Men & Boys Only (Ages 5–18+)'}</span>
+            </div>
             <h1 class="display-xl">
-              ${
-                isAr
-                  ? 'انضباط المقاتل يبدأ من الحصة الأولى.'
-                  : 'FORGE REAL DISCIPLINE FROM ROUND ONE.'
-              }
+              ${isAr ? 'تدريب ملاكمة وفنون قتالية بمنهج واضح وانضباط حقيقي.' : 'Boxing & Mixed Martial Arts Built on Real Discipline.'}
             </h1>
-            <p class="hero__lead">
+          </div>
+
+          <div class="editorial-hero__side">
+            <p class="lead">
               ${
                 isAr
-                  ? 'نادي وارير كلوب يجمع الملاكمة، الفنون القتالية المختلطة (MMA)، المصارعة، والجوجيتسو (BJJ No-Gi) في منهج تدريبي منظم للكبار والناشئين والأطفال بإشراف مدربين متخصصين.'
-                  : 'Warrior Club brings Boxing, Mixed Martial Arts (MMA), Wrestling, and BJJ No-Gi together under one disciplined roof in Saihat — with dedicated Men, Youth, and Kids programs.'
+                  ? 'ملاكمة، MMA، مصارعة، وBJJ No-Gi في بيئة احترافية مفصولة حسب العمر، مع تجربة 3 أيام مجاناً وتوفر الاشتراك عبر تابي وتمارا.'
+                  : 'Boxing, MMA, Wrestling, and BJJ No-Gi in age-separated classes — with a 3-day free trial and Tabby & Tamara installments.'
               }
             </p>
-            <div class="hero__cta-row">
+            <div class="editorial-hero__actions">
               <button type="button" class="btn btn--primary" data-open-trial>
                 ${isAr ? 'احصل على 3 أيام تجربة مجاناً' : 'Claim 3-Day Free Trial'}
               </button>
-              <a class="btn btn--secondary" href="./programs.html">
-                ${isAr ? 'استعرض الجدول والاشتراكات' : 'View Schedule & Pricing'}
+              <a class="btn btn--outline" href="./register.html">
+                ${isAr ? 'سجل اهتمامك' : 'Register Interest'}
               </a>
             </div>
           </div>
+        </div>
 
-          <div class="hero__meta-strip" aria-label="${isAr ? 'ملخص النادي' : 'Club Highlights'}">
-            <div class="hero__meta-cell">
-              <span class="hero__meta-val tabular-nums">4</span>
-              <span class="hero__meta-label">${isAr ? 'رياضات قتالية: MMA · ملاكمة · مصارعة · BJJ' : 'Disciplines: MMA · Boxing · Wrestling · BJJ'}</span>
+        <!-- Clean Visual Gallery Stage (Photos + Direct Instagram/TikTok Reels Links) -->
+        <div class="stage-mosaic">
+          <div class="stage-mosaic__main" data-lightbox-src="./images/hero-arena.jpg" data-lightbox-title="${isAr ? 'صالة نادي وارير كلوب' : 'Warrior Club Main Arena'}" role="button" tabindex="0">
+            <img src="./images/hero-arena.jpg" alt="${isAr ? 'صالة وارير كلوب سيهات' : 'Warrior Club Arena'}" />
+            <span class="stage-chip">${isAr ? 'صالة وارير كلوب · سيهات' : 'Warrior Club · Saihat'}</span>
+          </div>
+          <div class="stage-mosaic__stack">
+            <div class="stage-mosaic__tile" data-lightbox-src="./images/boxing-session.jpg" data-lightbox-title="${isAr ? 'الملاكمة — كابتن إسلام الأمير' : 'Boxing — Coach Islam Al-Amir'}" role="button" tabindex="0">
+              <img src="./images/boxing-session.jpg" alt="${isAr ? 'تدريب ملاكمة' : 'Boxing Training'}" />
+              <span class="stage-chip">${isAr ? 'الملاكمة' : 'Boxing'}</span>
             </div>
-            <div class="hero__meta-cell">
-              <span class="hero__meta-val tabular-nums">5 – 18+</span>
-              <span class="hero__meta-label">${isAr ? 'فئات عمرية مفصولة للأولاد والرجال' : 'Age-separated classes for boys & men'}</span>
+            <div class="stage-mosaic__tile" data-lightbox-src="./images/mma-grappling.jpg" data-lightbox-title="${isAr ? 'MMA والمصارعة والـ BJJ No-Gi' : 'MMA, Wrestling & BJJ No-Gi'}" role="button" tabindex="0">
+              <img src="./images/mma-grappling.jpg" alt="${isAr ? 'فنون قتالية مختلطة' : 'MMA & Grappling'}" />
+              <span class="stage-chip">${isAr ? 'فنون قتالية' : 'MMA · BJJ'}</span>
             </div>
-            <div class="hero__meta-cell">
-              <span class="hero__meta-val tabular-nums">${isAr ? '3 أيام' : '3 DAYS'}</span>
-              <span class="hero__meta-label">${isAr ? 'تجربة مجانية للزوار الجدد + تابي وتمارا' : 'Free trial available + Tabby & Tamara'}</span>
+            <div class="stage-mosaic__tile" data-lightbox-src="./images/kids-training.jpg" data-lightbox-title="${isAr ? 'برامج الأشبال والناشئين (5–17 سنة)' : 'Boys & Youth (Ages 5–17)'}" role="button" tabindex="0">
+              <img src="./images/kids-training.jpg" alt="${isAr ? 'برامج الأولاد والناشئين' : 'Kids & Youth Classes'}" />
+              <span class="stage-chip">${isAr ? 'أشبال وناشئون' : 'Kids & Youth'}</span>
             </div>
+            <div class="stage-mosaic__tile" data-lightbox-src="./images/personal-training.jpg" data-lightbox-title="${isAr ? 'التدريب الشخصي 1-on-1' : 'Personal Training 1-on-1'}" role="button" tabindex="0">
+              <img src="./images/personal-training.jpg" alt="${isAr ? 'تدريب شخصي' : 'Personal Training'}" />
+              <span class="stage-chip">${isAr ? 'تدريب شخصي' : 'Personal 1-on-1'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 0.84rem;">
+          <span class="subtle">${isAr ? 'اضغط على أي صورة للتكبير — أو شاهد المقاطع الحية للتدريبات على منصات النادي:' : 'Tap any photo to expand — or watch live training reels on our social channels:'}</span>
+          <div style="display: flex; gap: 16px;">
+            <a class="text-link" href="${CLUB_CONFIG.LINKS.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="text-link" href="${CLUB_CONFIG.LINKS.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a class="text-link" href="${CLUB_CONFIG.LINKS.location}" target="_blank" rel="noopener noreferrer">${isAr ? 'موقع النادي' : 'Google Maps'}</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FOUR DISCIPLINES -->
-    <section class="section">
+    <!-- BLOCK 2: THE UNIFIED CLUB HUB (ALL KEY CLUB INFO IN ONE CLEAN INTERACTIVE GROUP) -->
+    <section class="band band--tight">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header__copy">
-            <div class="eyebrow">${isAr ? 'برامجنا القتالية' : 'COMBAT DISCIPLINES'}</div>
-            <h2 class="display-lg">${isAr ? 'أربع ركائز لبناء القوة والمهارة والثقة' : 'Four Disciplines Built on Real Technique'}</h2>
-            <p>
-              ${
-                isAr
-                  ? 'كل حصة مبنية على تدرج واضح يناسب المبتدئين والمتقدمين مع فصل دقيق بين الفئات العمرية.'
-                  : 'Every session follows a clear technical progression built for both complete beginners and experienced trainees.'
-              }
-            </p>
-          </div>
-          <a class="btn btn--ghost" href="./programs.html">${isAr ? 'تصفح أوقات الحصص' : 'Full Weekly Timetable'}</a>
-        </div>
+        <div class="hub-shell">
+          <div class="hub-header">
+            <div>
+              <h2 class="heading-lg">${isAr ? 'كل تفاصيل النادي في مكان واحد' : 'Everything About Warrior Club in One Place'}</h2>
+            </div>
 
-        <div class="grid-4">
-          ${DISCIPLINES.map(
-            (d) => `
-            <article class="card">
-              <div class="card__media">
-                <img src="${d.image}" alt="${d.title[lang]}" loading="lazy" />
-              </div>
-              <div class="card__body">
-                <span class="card__tag">${d.tag[lang]}</span>
-                <h3 class="heading-sm">${d.title[lang]}</h3>
-                <p class="card__desc">${d.desc[lang]}</p>
-              </div>
-            </article>
-          `
-          ).join('')}
+            <div class="hub-tabs" role="tablist" aria-label="${isAr ? 'أقسام المعلومات' : 'Club details'}">
+              <button type="button" id="hub-tab-overview" class="hub-tab ${activeHubTab === 'overview' ? 'is-active' : ''}" data-hub-tab="overview">
+                ${isAr ? 'البرامج والمدربون' : 'Programs & Coaches'}
+              </button>
+              <button type="button" id="hub-tab-schedule" class="hub-tab ${activeHubTab === 'schedule' ? 'is-active' : ''}" data-hub-tab="schedule">
+                ${isAr ? 'الفئات والأوقات' : 'Ages & Schedule'}
+              </button>
+              <button type="button" id="hub-tab-pricing" class="hub-tab ${activeHubTab === 'pricing' ? 'is-active' : ''}" data-hub-tab="pricing">
+                ${isAr ? 'الاشتراكات' : 'Memberships'}
+              </button>
+            </div>
+          </div>
+
+          <div id="hub-content-panel">
+            ${renderHubPanel(lang)}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TRAINING SYSTEM + PERSONAL TRAINING -->
-    <section class="section section--alt">
+    <!-- BLOCK 3: COMPACT ACTION STRIP (ZERO BLOAT) -->
+    <section class="band band--tight">
       <div class="container">
-        <div class="split-feature">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; border-top: 1px solid var(--color-hairline);">
           <div>
-            <div class="eyebrow">${isAr ? 'نظام التدريب' : 'TRAINING ARCHITECTURE'}</div>
-            <h2 class="display-lg">${isAr ? 'مرونة تناسب جدولك، وصرامة تصنع الفرق' : 'Structured Group Tracks & 1-on-1 Coaching'}</h2>
-            <p class="muted" style="margin: 16px 0 0; line-height: 1.7;">
-              ${
-                isAr
-                  ? 'نقدم نظامين مرنين للتدريب الجماعي بالإضافة إلى حصص التدريب الشخصي الفردي، لتصل إلى هدفك سواءً كان اللياقة القتالية أو الدفاع عن النفس أو الاحتراف.'
-                  : 'Choose between two structured group schedules or private 1-on-1 coaching tailored directly to your goals — from conditioning and self-defense to fight readiness.'
-              }
-            </p>
-
-            <ul class="rule-list">
-              <li>
-                <span class="rule-list__key">${isAr ? 'مسار 3 أيام أسبوعياً (مرن)' : '3 Days / Week (Flexible)'}</span>
-                <span class="rule-list__val">${isAr ? 'يحدد المتدرب أيامه حسب تفرغه (السبت – الخميس)' : 'Trainee chooses their 3 days (Sat – Thu)'}</span>
-              </li>
-              <li>
-                <span class="rule-list__key">${isAr ? 'مسار 6 أيام أسبوعياً (مكثف)' : '6 Days / Week (Intensive)'}</span>
-                <span class="rule-list__val">${isAr ? 'حضور كامل من السبت إلى الخميس لتطور متسارع' : 'Full Saturday–Thursday access for rapid mastery'}</span>
-              </li>
-              <li>
-                <span class="rule-list__key">${isAr ? 'التدريب الشخصي (Personal Training)' : 'Personal Training (1-on-1)'}</span>
-                <span class="rule-list__val">${isAr ? 'حسب التنسيق المباشر مع النادي أو المدرب' : 'Scheduled directly with the club or coach'}</span>
-              </li>
-              <li>
-                <span class="rule-list__key">${isAr ? 'خيارات الدفع والاشتراك' : 'Flexible Payments'}</span>
-                <span class="rule-list__val">${isAr ? 'متوفر الاشتراك عبر تابي (Tabby) وتمارا (Tamara)' : 'Tabby & Tamara installments available'}</span>
-              </li>
-            </ul>
-
-            <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
-              <a class="btn btn--primary" href="./programs.html#memberships">${isAr ? 'عرض جميع الباقات والأسعار' : 'Explore All Memberships'}</a>
-              <a class="btn btn--ghost" href="./register.html">${isAr ? 'سجل اهتمامك الآن' : 'Register Interest'}</a>
-            </div>
-          </div>
-
-          <div class="split-feature__media">
-            <img src="./images/personal-training.jpg" alt="${isAr ? 'التدريب الشخصي في وارير كلوب' : 'Personal training session at Warrior Club'}" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COACHES SPOTLIGHT -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__copy">
-            <div class="eyebrow">${isAr ? 'الكادر التدريبي' : 'HEAD COACHES'}</div>
-            <h2 class="display-lg">${isAr ? 'تدرّب على أيدي متخصصين في الميدان' : 'Led by Dedicated Combat Specialists'}</h2>
-            <p>
-              ${
-                isAr
-                  ? 'قيادة فنية مباشرة تضمن سلامة الأداء وتطور المستوى الفني لكل فئة عمرية.'
-                  : 'Hands-on coaching built on fundamentals, safety, and measurable progress across every age group.'
-              }
-            </p>
-          </div>
-          <a class="btn btn--ghost" href="./about.html#coaches">${isAr ? 'المزيد عن النادي والمدربين' : 'About Club & Coaches'}</a>
-        </div>
-
-        <div class="grid-2">
-          ${COACHES.map(
-            (c) => `
-            <article class="coach-card">
-              <div class="coach-card__top">
-                <div>
-                  <h3 class="heading-md">${c.name[lang]}</h3>
-                  <div class="coach-card__role">${c.role[lang]}</div>
-                </div>
-                <div class="coach-card__monogram" aria-hidden="true">${c.initials[lang]}</div>
-              </div>
-              <p class="muted" style="margin: 0; font-size: 0.94rem; line-height: 1.7;">${c.bio[lang]}</p>
-              <div class="coach-card__tags">
-                ${c.specialties[lang].map((s) => `<span class="spec-chip">${s}</span>`).join('')}
-              </div>
-              <div class="subtle" style="font-size: 0.84rem; padding-top: 12px; border-top: 1px solid var(--color-hairline);">
-                ${isAr ? 'الفئات:' : 'Age Groups:'} <strong style="color: var(--color-ink);">${c.groups[lang]}</strong>
-              </div>
-            </article>
-          `
-          ).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- QUICK PRICING SNAPSHOT + TAMARA & TABBY -->
-    <section class="section section--alt">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__copy">
-            <div class="eyebrow">${isAr ? 'الاشتراكات والباقات' : 'MEMBERSHIPS'}</div>
-            <h2 class="display-lg">${isAr ? 'باقات واضحة للملاكمة والفنون القتالية' : 'Transparent Plans for Boxing & MMA'}</h2>
-            <p>
-              ${
-                isAr
-                  ? 'تبدأ اشتراكات الملاكمة من 400 ر.س شهرياً والفنون القتالية من 420 ر.س شهرياً، مع توفر الاشتراك عبر تابي وتمارا.'
-                  : 'Boxing memberships start at 400 SAR/month and Martial Arts at 420 SAR/month, with Tabby and Tamara installment options available.'
-              }
-            </p>
-          </div>
-          <a class="btn btn--primary" href="./programs.html#memberships">${isAr ? 'جدول الأسعار الكامل' : 'Full Pricing Matrix'}</a>
-        </div>
-
-        <div class="grid-4">
-          ${PRICING_DATA.mma.tiers
-            .map(
-              (tier) => `
-            <div class="pricing-card ${tier.featured ? 'pricing-card--featured' : ''}">
-              <div class="pricing-card__head">
-                <div class="pricing-card__tier">
-                  <h3 class="heading-sm">${tier.name[lang]}</h3>
-                  ${tier.badge ? `<span class="pricing-card__badge">${tier.badge[lang]}</span>` : ''}
-                </div>
-                <div class="pricing-card__duration">${tier.duration[lang]}</div>
-                <div class="pricing-card__price">
-                  <span class="pricing-card__amount tabular-nums">${tier.price3.toLocaleString('en-US')}</span>
-                  <span class="pricing-card__currency">${isAr ? 'ر.س' : 'SAR'}</span>
-                </div>
-                <div class="subtle" style="font-size: 0.8rem; margin-top: 6px;">
-                  ${isAr ? 'فنون قتالية (3 أيام/أسبوع) · 6 أيام: ' : 'MMA (3d/wk) · 6d/wk: '}
-                  <strong class="tabular-nums" style="color: var(--color-ink);">${tier.price6.toLocaleString('en-US')} ${isAr ? 'ر.س' : 'SAR'}</strong>
-                </div>
-              </div>
-              <a class="btn ${tier.featured ? 'btn--primary' : 'btn--secondary'} btn--full btn--sm" href="./programs.html#memberships">
-                ${isAr ? 'قارن مع الملاكمة' : 'Compare Boxing & MMA'}
-              </a>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-
-        <div class="bnpl-strip">
-          <div>
-            <h3 class="heading-sm">${isAr ? 'يتوفر نظام الاشتراك عبر تمارا وتابي' : 'Pay Flexibly with Tamara & Tabby'}</h3>
-            <p class="muted" style="margin: 4px 0 0; font-size: 0.9rem;">
-              ${isAr ? 'اختر الباقة الأنسب لك وقسّط اشتراكك بسهولة عبر تمارا وتابي.' : 'Subscribe to any Warrior Club plan with Tamara or Tabby installment options.'}
-            </p>
-          </div>
-          <div class="bnpl-badges">
-            <span class="bnpl-pill bnpl-pill--tabby">Tabby · تابي</span>
-            <span class="bnpl-pill bnpl-pill--tamara">Tamara · تمارا</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MEDIA GALLERY & SOCIAL REELS -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header__copy">
-            <div class="eyebrow">${isAr ? 'من أجواء النادي' : 'INSIDE THE ARENA'}</div>
-            <h2 class="display-lg">${isAr ? 'صور ومقاطع التدريب ومرافق النادي' : 'Training Footage, Facility & Reels'}</h2>
-            <p>
-              ${
-                isAr
-                  ? 'اضغط على أي صورة للتكبير، أو شاهد مقاطع التدريب الحية اليومية على إنستغرام وتيك توك النادي.'
-                  : 'Tap any visual to expand, or watch daily live sparring and class reels directly on our Instagram and TikTok.'
-              }
+            <h2 class="heading-md">${isAr ? 'تحتاج مساعدة في اختيار الفئة المناسبة؟' : 'Not sure which class fits best?'}</h2>
+            <p class="muted" style="margin: 4px 0 0; font-size: 0.92rem;">
+              ${isAr ? 'ابدأ بـ 3 أيام تجربة مجانية أو راسلنا مباشرة على واتساب النادي.' : 'Start with a 3-day free trial or message our team directly on WhatsApp.'}
             </p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a class="btn btn--secondary btn--sm" href="${CLUB_CONFIG.LINKS.instagram}" target="_blank" rel="noopener noreferrer">
-              ${ICONS.external}
-              <span>${isAr ? 'مقاطع إنستغرام' : 'Instagram Reels'}</span>
-            </a>
-            <a class="btn btn--ghost btn--sm" href="${CLUB_CONFIG.LINKS.tiktok}" target="_blank" rel="noopener noreferrer">
-              ${ICONS.external}
-              <span>${isAr ? 'فيديوهات تيك توك' : 'TikTok Videos'}</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="media-grid">
-          ${MEDIA_GALLERY.map(
-            (item) => `
-            <figure class="media-tile" style="margin: 0;" data-lightbox-src="${item.image}" data-lightbox-title="${item.title[lang]}" tabindex="0" role="button">
-              <img src="${item.image}" alt="${item.title[lang]}" loading="lazy" />
-              <figcaption class="media-tile__caption">
-                <span class="media-tile__title">${item.title[lang]}</span>
-                <span class="media-tile__badge">${item.tag[lang]}</span>
-              </figcaption>
-            </figure>
-          `
-          ).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CONVERSION BAND -->
-    <section class="section section--alt">
-      <div class="container">
-        <div class="form-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; border-color: var(--color-hairline-strong);">
-          <div style="max-width: 640px;">
-            <div class="eyebrow">${isAr ? 'ابدأ تجربتك الآن' : 'START YOUR JOURNEY'}</div>
-            <h2 class="display-lg" style="margin-bottom: 10px;">${isAr ? 'جاهز تجرب 3 أيام مجاناً في وارير كلوب؟' : 'Ready for Your 3-Day Free Trial?'}</h2>
-            <p class="muted" style="margin: 0; font-size: 0.98rem;">
-              ${
-                isAr
-                  ? 'سجّل بياناتك خلال أقل من دقيقة وسنتواصل معك مباشرة على واتساب لتحديد أول حصة تناسب عمرك ومستواك.'
-                  : 'Register in under a minute and connect immediately on WhatsApp to book your first session.'
-              }
-            </p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a class="btn btn--primary" href="./register.html">${isAr ? 'سجل اهتمامك الآن' : 'Register Interest'}</a>
+            <a class="btn btn--primary" href="./register.html">${isAr ? 'سجل اهتمامك' : 'Register Interest'}</a>
             <a class="btn btn--whatsapp" href="${CLUB_CONFIG.LINKS.whatsapp}" target="_blank" rel="noopener noreferrer">
               ${ICONS.whatsapp}
-              <span>${isAr ? 'واتساب النادي' : 'WhatsApp Club'}</span>
+              <span>${isAr ? 'واتساب النادي' : 'WhatsApp'}</span>
             </a>
           </div>
         </div>
       </div>
     </section>
   `;
+}
+
+function bindHomeInteractions(lang) {
+  function bindPriceToggles() {
+    document.querySelectorAll('[data-hub-price]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePricingDisc = btn.getAttribute('data-hub-price');
+        const panel = document.getElementById('hub-content-panel');
+        if (panel) {
+          panel.innerHTML = renderHubPanel(lang);
+          bindPriceToggles();
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-hub-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeHubTab = btn.getAttribute('data-hub-tab');
+      document.querySelectorAll('[data-hub-tab]').forEach((b) => b.classList.toggle('is-active', b === btn));
+      const panel = document.getElementById('hub-content-panel');
+      if (panel) {
+        panel.innerHTML = renderHubPanel(lang);
+        bindPriceToggles();
+      }
+    });
+  });
+
+  bindPriceToggles();
 }
 
 mountPage({
@@ -326,8 +338,9 @@ mountPage({
     en: 'Warrior Club KSA | Boxing, MMA, Wrestling & BJJ in Saihat',
   },
   descriptions: {
-    ar: 'نادي وارير كلوب في سيهات بالمنطقة الشرقية لتدريب الملاكمة والفنون القتالية المختلطة والمصارعة والجوجيتسو للرجال والأولاد، مع 3 أيام تجربة مجانية واشتراكات تابي وتمارا.',
-    en: 'Warrior Club in Saihat, Eastern Province — Boxing, MMA, Wrestling, and BJJ No-Gi academy for men and boys with a 3-day free trial and Tabby/Tamara installments.',
+    ar: 'نادي وارير كلوب في سيهات للملاكمة والفنون القتالية المختلطة والمصارعة والجوجيتسو للرجال والأولاد — 3 أيام تجربة مجانية وتابي وتمارا.',
+    en: 'Warrior Club in Saihat — Boxing, MMA, Wrestling & BJJ No-Gi for men and boys with a 3-day free trial and Tabby & Tamara installments.',
   },
   renderContent: renderHome,
+  afterRender: bindHomeInteractions,
 });

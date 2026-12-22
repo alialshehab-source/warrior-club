@@ -5,10 +5,9 @@ import { buildProductWhatsAppUrl } from '../../config/integrations.js';
 let activeCategory = 'all';
 const selectedSizes = {};
 
-function renderProductCards(lang) {
+function renderProducts(lang) {
   const isAr = lang === 'ar';
-  const list =
-    activeCategory === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeCategory);
+  const list = activeCategory === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeCategory);
 
   return list
     .map((p) => {
@@ -20,38 +19,34 @@ function renderProductCards(lang) {
       });
 
       return `
-        <article class="product-card" data-product-id="${p.id}">
-          <div class="product-card__media">
+        <article class="product-item" data-product-id="${p.id}">
+          <div class="product-item__img">
             <img src="${p.image}" alt="${p.name[lang]}" loading="lazy" />
           </div>
-          <div class="product-card__body">
-            <div class="product-card__meta">
-              <span class="card__tag">${p.tag[lang]}</span>
-              <span class="subtle" style="font-size: 0.76rem;">${p.availability[lang]}</span>
+          <div class="product-item__body">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem;">
+              <span style="font-weight: 600; color: var(--color-gold);">${p.tag[lang]}</span>
+              <span class="subtle">${isAr ? 'استلام من النادي / واتساب' : 'Club / WhatsApp'}</span>
+            </div>
+            <h2 class="heading-sm">${p.name[lang]}</h2>
+            <p class="muted" style="margin: 0; font-size: 0.87rem; line-height: 1.6;">${p.desc[lang]}</p>
+
+            <div class="size-row">
+              ${p.sizes
+                .map(
+                  (sz) => `
+                <button type="button" class="size-chip ${sz === currentSize ? 'is-active' : ''}" data-size-product="${p.id}" data-size-val="${sz}">
+                  ${sz}
+                </button>
+              `
+                )
+                .join('')}
             </div>
 
-            <h3 class="heading-sm">${p.name[lang]}</h3>
-            <p class="card__desc">${p.desc[lang]}</p>
-
-            <div>
-              <div class="subtle" style="font-size: 0.78rem; margin-bottom: 8px;">${isAr ? 'اختر المقاس:' : 'Select Size:'}</div>
-              <div class="size-picker">
-                ${p.sizes
-                  .map(
-                    (sz) => `
-                  <button type="button" class="size-chip ${sz === currentSize ? 'is-active' : ''}" data-size-product="${p.id}" data-size-val="${sz}">
-                    ${sz}
-                  </button>
-                `
-                  )
-                  .join('')}
-              </div>
-            </div>
-
-            <div style="margin-top: auto; padding-top: 8px;">
-              <a class="btn btn--whatsapp btn--full btn--sm" data-product-wa="${p.id}" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+            <div style="margin-top: auto;">
+              <a class="btn btn--primary btn--full btn--sm" data-product-wa="${p.id}" href="${waUrl}" target="_blank" rel="noopener noreferrer">
                 ${ICONS.whatsapp}
-                <span>${isAr ? 'اطلب / استفسر عبر واتساب' : 'Order / Inquire on WhatsApp'}</span>
+                <span>${isAr ? 'اطلب عبر واتساب' : 'Order via WhatsApp'}</span>
               </a>
             </div>
           </div>
@@ -64,54 +59,49 @@ function renderProductCards(lang) {
 function renderStore(lang) {
   const isAr = lang === 'ar';
   const categories = [
-    { id: 'all', label: { ar: 'كل المعدات', en: 'All Gear' } },
-    { id: 'gloves', label: { ar: 'قلافز ملاكمة وMMA', en: 'Boxing & MMA Gloves' } },
-    { id: 'protection', label: { ar: 'شنكار وحماية', en: 'Shinguards & Protection' } },
-    { id: 'accessories', label: { ar: 'رباطات وملحقات', en: 'Wraps & Accessories' } },
-    { id: 'apparel', label: { ar: 'ملابس النادي', en: 'Club Apparel' } },
+    { id: 'all', label: { ar: 'الكل', en: 'All' } },
+    { id: 'gloves', label: { ar: 'قلافز', en: 'Gloves' } },
+    { id: 'protection', label: { ar: 'شنكار وحماية', en: 'Shinguards' } },
+    { id: 'accessories', label: { ar: 'رباطات وملحقات', en: 'Accessories' } },
+    { id: 'apparel', label: { ar: 'ملابس', en: 'Apparel' } },
   ];
 
   return `
-    <section class="page-hero">
-      <div class="container page-hero__inner">
-        <div class="eyebrow">${isAr ? 'متجر وارير كلوب' : 'WARRIOR PRO SHOP'}</div>
-        <h1 class="display-xl">${isAr ? 'معدات القتال والتدريب المعتمدة' : 'Official Club Gear & Essentials'}</h1>
-        <p>
-          ${
-            isAr
-              ? 'قلافز ملاكمة، قلافز MMA، شنكار (واقي ساق)، رباطات يد، وملابس تدريب متوفرة للطلب المباشر عبر واتساب والاستلام من فرع النادي في سيهات.'
-              : 'Boxing gloves, MMA gloves, shinguards, hand wraps, and club apparel — order directly via WhatsApp for quick pickup at our Saihat facility.'
-          }
-        </p>
+    <section class="page-intro">
+      <div class="container page-intro__inner">
+        <div class="page-intro__copy">
+          <div class="meta-line" style="margin-bottom: 8px;">
+            <span class="gold-dot"></span>
+            <span>${isAr ? 'متجر النادي · قائمة أولية قابلة للتحديث' : 'Club Shop · Starter Catalog'}</span>
+          </div>
+          <h1 class="display-xl">${isAr ? 'منتجات ومعدات النادي' : 'Club Gear & Equipment'}</h1>
+          <p>
+            ${
+              isAr
+                ? 'اختر المنتج والمقاس المناسب واطلب مباشرة عبر واتساب النادي للاستلام من فرع سيهات.'
+                : 'Select your item and size, then tap WhatsApp for direct ordering and pickup in Saihat.'
+            }
+          </p>
+        </div>
+
+        <div class="filter-pills">
+          ${categories
+            .map(
+              (cat) => `
+            <button type="button" class="pill-btn ${activeCategory === cat.id ? 'is-active' : ''}" data-store-cat="${cat.id}">
+              ${cat.label[lang]}
+            </button>
+          `
+            )
+            .join('')}
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="band band--tight">
       <div class="container">
-        <div class="notice-bar">
-          ${
-            isAr
-              ? '<strong>كتالوج أولي جاهز للتحديث:</strong> يمكنك استبدال الصور وإضافة الأسعار النهائية لمنتجات النادي مباشرة من ملف البيانات، مع بقاء زر الطلب التلقائي عبر واتساب يعمل فوراً.'
-              : '<strong>Starter Catalog Ready for Final Inventory:</strong> Easily update final product photos and SAR prices in the catalog data file while direct WhatsApp ordering works out of the box.'
-          }
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-group" role="group" aria-label="${isAr ? 'تصنيف المنتجات' : 'Product categories'}">
-            ${categories
-              .map(
-                (cat) => `
-              <button type="button" class="filter-btn ${activeCategory === cat.id ? 'is-active' : ''}" data-store-cat="${cat.id}">
-                ${cat.label[lang]}
-              </button>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-
         <div id="store-products-grid" class="grid-3">
-          ${renderProductCards(lang)}
+          ${renderProducts(lang)}
         </div>
       </div>
     </section>
@@ -119,14 +109,12 @@ function renderStore(lang) {
 }
 
 function bindStoreEvents(lang) {
-  function attachSizeButtons() {
+  function attachSizeListeners() {
     document.querySelectorAll('[data-size-product]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const pid = btn.getAttribute('data-size-product');
-        const sizeVal = btn.getAttribute('data-size-val');
-        selectedSizes[pid] = sizeVal;
-
-        // Update active state within that product card
+        const sz = btn.getAttribute('data-size-val');
+        selectedSizes[pid] = sz;
         const card = document.querySelector(`[data-product-id="${pid}"]`);
         if (card) {
           card.querySelectorAll('[data-size-product]').forEach((b) => b.classList.toggle('is-active', b === btn));
@@ -135,7 +123,7 @@ function bindStoreEvents(lang) {
           if (product && waBtn) {
             waBtn.href = buildProductWhatsAppUrl({
               productName: product.name[lang],
-              size: sizeVal,
+              size: sz,
               lang,
             });
           }
@@ -150,24 +138,24 @@ function bindStoreEvents(lang) {
       document.querySelectorAll('[data-store-cat]').forEach((b) => b.classList.toggle('is-active', b === btn));
       const grid = document.getElementById('store-products-grid');
       if (grid) {
-        grid.innerHTML = renderProductCards(lang);
-        attachSizeButtons();
+        grid.innerHTML = renderProducts(lang);
+        attachSizeListeners();
       }
     });
   });
 
-  attachSizeButtons();
+  attachSizeListeners();
 }
 
 mountPage({
   pageId: 'store',
   titles: {
-    ar: 'منتجات النادي (قلافز، شنكار، معدات) | وارير كلوب سيهات',
-    en: 'Club Pro Shop (Gloves, Shinguards & Gear) | Warrior Club KSA',
+    ar: 'المنتجات | وارير كلوب سيهات',
+    en: 'Pro Shop | Warrior Club KSA',
   },
   descriptions: {
-    ar: 'تصفح منتجات ومعدات نادي وارير كلوب: قلافز ملاكمة وMMA، شنكار، رباطات يد، وملابس تدريب مع الطلب المباشر عبر واتساب.',
-    en: 'Browse Warrior Club boxing gloves, MMA gloves, shinguards, hand wraps, and apparel with direct WhatsApp ordering in Saihat.',
+    ar: 'منتجات ومعدات نادي وارير كلوب: قلافز ملاكمة وMMA، شنكار، رباطات يد، وملابس تدريب بالطلب عبر واتساب.',
+    en: 'Warrior Club boxing gloves, MMA gloves, shinguards, wraps, and apparel with direct WhatsApp ordering.',
   },
   renderContent: renderStore,
   afterRender: bindStoreEvents,
