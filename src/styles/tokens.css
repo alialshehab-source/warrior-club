@@ -1,0 +1,117 @@
+/* ==========================================================================
+   WARRIOR CLUB KSA — DESIGN TOKENS (1:1 Mapped from DESIGN.md Pro)
+   Archetype: Nocturnal Combat Luxury | Bilingual Arabic RTL & English LTR
+   ========================================================================== */
+
+:root {
+  /* Brand & Single Signal Accent (Harvested Directly from Club Crest) */
+  --color-primary: #ebb262;
+  --color-primary-hover: #edc98c;
+  --color-primary-deep: #cba86e;
+  --color-primary-tint: rgba(235, 178, 98, 0.10);
+  --color-on-primary: #070605;
+
+  /* Warm Obsidian Surface Ladder */
+  --color-canvas: #070605;
+  --color-surface-1: #110e0b;
+  --color-surface-2: #191511;
+  --color-surface-3: #221d17;
+
+  /* Hairlines & Structural Rules */
+  --color-hairline: #2b241c;
+  --color-hairline-strong: #423629;
+
+  /* Ink Hierarchy */
+  --color-ink: #f8f5f0;
+  --color-ink-muted: #c8c0b4;
+  --color-ink-subtle: #8c8275;
+  --color-ink-faint: #5e564c;
+
+  /* Semantic */
+  --color-success: #2ea043;
+  --color-success-tint: rgba(46, 160, 67, 0.14);
+  --color-error: #e5484d;
+  --color-overlay: rgba(7, 6, 5, 0.86);
+
+  /* Typography */
+  --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-en-display: "Barlow Condensed", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-en-body: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --font-display: var(--font-ar);
+  --font-body: var(--font-ar);
+
+  /* Strict Geometric Radius Scale */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-section: clamp(64px, 8vw, 104px);
+
+  /* Layout Constraints */
+  --container-max: 1240px;
+  --measure-prose: 680px;
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 280ms;
+}
+
+/* English Mode Typographic Pairing */
+html[lang="en"] {
+  --font-display: var(--font-en-display);
+  --font-body: var(--font-en-body);
+}
+
+/* Arabic RTL Safety — Zero Negative Letter Spacing to Protect Cursive Ligatures */
+html[dir="rtl"],
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .btn {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* English Display Tension */
+html[lang="en"] .display-xl {
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+html[lang="en"] .display-lg {
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+html[lang="en"] .eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Numeric & Directional Utilities */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
