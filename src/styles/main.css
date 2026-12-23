@@ -1165,3 +1165,568 @@ button {
   font-size: 0.8rem;
   color: var(--color-ink-subtle);
 }
+
+/* ==========================================================================
+   V3 ARCHITECTURE: 3-DAY OFFER HERO, MMA/BOXING SWITCH, HORIZONTAL CAROUSEL,
+   CLASS BREAKDOWN WITH ICONS, AND AUTHENTIC TABBY/TAMARA LOGOS
+   ========================================================================== */
+
+/* Payment Brand Logos (Tabby & Tamara SVGs) */
+.pay-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pay-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.pay-logo svg {
+  display: block;
+  width: auto;
+}
+
+/* Top Offer Hero (Clean Split — 3-Day Free Trial First!) */
+.trial-hero {
+  padding-block: clamp(28px, 4.5vw, 52px) clamp(24px, 3.5vw, 40px);
+}
+
+.trial-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.offer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 16px;
+}
+
+.offer-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.trial-hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.inline-point {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.inline-point svg {
+  width: 17px;
+  height: 17px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.trial-hero__media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+}
+
+.trial-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 380ms var(--ease-out);
+}
+
+.trial-hero__media:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 880px) {
+  .trial-hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Primary Discipline Switch Bar (MMA <-> Boxing) */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-full);
+}
+
+.mode-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mode-switch__btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.mode-switch__btn:hover {
+  color: var(--color-ink);
+}
+
+.mode-switch__btn.is-active {
+  background-color: var(--color-ink);
+  color: var(--color-on-primary);
+}
+
+.mode-switch__btn.is-active svg {
+  color: var(--color-gold);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.carousel-arrow:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface-soft);
+}
+
+.carousel-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Horizontal Scroll-Snap Membership Carousel */
+.tier-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tier-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.tier-card {
+  flex: 0 0 288px;
+  scroll-snap-align: start;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.tier-card:hover {
+  border-color: var(--color-hairline-strong);
+}
+
+.tier-card--gold {
+  border-color: var(--color-gold);
+  background-color: #fffdf9;
+}
+
+.tier-card--platinum {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.tier-card--platinum .subtle,
+.tier-card--platinum .muted {
+  color: #b7b3ac;
+}
+
+.tier-card--platinum .tier-price-row {
+  background-color: #1d1c1a;
+  border-color: #2e2c28;
+}
+
+.tier-card--platinum .tier-price-val {
+  color: #ffffff;
+}
+
+.tier-card--platinum .btn--primary {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+.tier-card--platinum .btn--primary:hover {
+  background-color: #eceae6;
+}
+
+.tier-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tier-card__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tier-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.tier-dot--bronze { background-color: #b57c4c; }
+.tier-dot--silver { background-color: #9ba3ae; }
+.tier-dot--gold { background-color: #c69039; }
+.tier-dot--platinum { background-color: #e5e7eb; }
+.tier-dot--pt { background-color: #111111; }
+
+.tier-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tier-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline);
+}
+
+.tier-price-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.tier-price-label svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.tier-card--platinum .tier-price-label {
+  color: #c9c5be;
+}
+
+.tier-price-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tier-price-val small {
+  font-size: 0.74rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.tier-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--color-ink-muted);
+}
+
+.tier-card--platinum .tier-meta-list {
+  color: #c9c5be;
+}
+
+.tier-meta-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tier-meta-list svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* Clean Tamara & Tabby Banner Bar */
+.bnpl-bar {
+  margin-top: 18px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bnpl-bar__text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.bnpl-bar__text svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* Class Content Breakdown Section ("وش نسوي في الحصة؟") */
+.class-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 40px);
+  align-items: start;
+}
+
+.class-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.step-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.step-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-icon svg {
+  width: 19px;
+  height: 19px;
+  color: var(--color-gold);
+}
+
+.step-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--color-ink);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+
+.class-side-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.class-side-card__img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.class-side-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.class-side-card__body {
+  padding: 18px 20px;
+}
+
+.mini-schedule {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.mini-schedule li {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.mini-schedule__slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mini-schedule__slot svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-gold);
+}
+
+/* Compact Horizontal Photo Strip */
+.photo-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.photo-rail__tile {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+}
+
+.photo-rail__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms var(--ease-out);
+}
+
+.photo-rail__tile:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 960px) {
+  .class-showcase {
+    grid-template-columns: 1fr;
+  }
+  .photo-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .class-steps {
+    grid-template-columns: 1fr;
+  }
+  .tier-card {
+    flex: 0 0 84vw;
+  }
+  .mode-switch {
+    width: 100%;
+  }
+  .mode-switch__btn {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+}

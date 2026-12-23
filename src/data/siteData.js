@@ -376,6 +376,113 @@ export const MEDIA_GALLERY = [
   },
 ];
 
+export const CLASS_CONTENT = {
+  mma: {
+    heading: { ar: 'وش نسوي في حصة الفنون القتالية (MMA)؟', en: 'What Happens Inside an MMA Class?' },
+    sub: {
+      ar: 'حصة متكاملة مصممة بالتدرج تجمع بين اللياقة، القتال الوقوفي، المصارعة، والجوجيتسو (BJJ No-Gi) بإشراف كابتن رائد الجازي.',
+      en: 'A structured progression blending combat conditioning, stand-up striking, wrestling, and BJJ No-Gi led by Coach Raed Al-Jazi.',
+    },
+    duration: { ar: '45 – 75 دقيقة حسب الفئة', en: '45 – 75 min by age group' },
+    coachId: 'raed',
+    image: './images/mma-grappling.jpg',
+    steps: [
+      {
+        icon: 'flame',
+        title: { ar: 'الإحماء واللياقة القتالية', en: 'Warm-Up & Mobility' },
+        desc: {
+          ar: 'تجهيز المفاصل، تمارين مرونة، وحركة وظيفية ترفع نبض القلب وتحمي من الإصابات.',
+          en: 'Joint activation, dynamic mobility, and combat conditioning drills to prevent injury.',
+        },
+      },
+      {
+        icon: 'zap',
+        title: { ar: 'القتال الوقوفي (Striking)', en: 'Stand-Up Striking' },
+        desc: {
+          ar: 'تعلم اللكمات والركلات والمرفقين مع ضبط المسافة والتوازن وتناسق الهجوم.',
+          en: 'Punches, kicks, distance control, and balanced striking combinations.',
+        },
+      },
+      {
+        icon: 'grappling',
+        title: { ar: 'المصارعة والإسقاطات (Wrestling)', en: 'Wrestling & Takedowns' },
+        desc: {
+          ar: 'تقنيات الإسقاط الآمن، الدفاع ضد الإسقاط، والسيطرة الجسدية وتوازن الجسم.',
+          en: 'Safe takedowns, takedown defense, clinch control, and body leverage.',
+        },
+      },
+      {
+        icon: 'shield',
+        title: { ar: 'القتال الأرضي (BJJ No-Gi)', en: 'Ground Game (BJJ No-Gi)' },
+        desc: {
+          ar: 'أساسيات التثبيت، التخلص من المسكات، والتحكم الأرضي بدون بدلة بطريقة عملية.',
+          en: 'Positional control, escapes, and practical submission grappling without the gi.',
+        },
+      },
+      {
+        icon: 'users',
+        title: { ar: 'تطبيق عملي منظّم', en: 'Guided Partner Drills' },
+        desc: {
+          ar: 'تطبيق ثنائي تدريجي وآمن حسب مستوى كل متدرب وتصحيح فوري من الكابتن.',
+          en: 'Controlled partner application matched to skill level with direct coach feedback.',
+        },
+      },
+    ],
+  },
+  boxing: {
+    heading: { ar: 'وش نسوي في حصة الملاكمة (Boxing)؟', en: 'What Happens Inside a Boxing Class?' },
+    sub: {
+      ar: 'تدريب ملاكمة أكاديمي يبني الأساس الصحيح من الوقفة وحركة القدمين حتى الدفاع والعمل على الأكياس والميتس بإشراف كابتن إسلام الأمير.',
+      en: 'Structured boxing fundamentals covering footwork, punch mechanics, defense, and bag/mitt rounds led by Coach Islam Al-Amir.',
+    },
+    duration: { ar: '45 – 75 دقيقة حسب الفئة', en: '45 – 75 min by age group' },
+    coachId: 'islam',
+    image: './images/boxing-session.jpg',
+    steps: [
+      {
+        icon: 'flame',
+        title: { ar: 'الإحماء ونط الحبل', en: 'Warm-Up & Jump Rope' },
+        desc: {
+          ar: 'تنشيط اللياقة والتنفس، حبل القفز، وتقوية الكتف والمعصم قبل لبس القلافز.',
+          en: 'Cardio activation, jump rope rhythm, and shoulder/wrist prep before gloves.',
+        },
+      },
+      {
+        icon: 'target',
+        title: { ar: 'الوقفة وحركة القدمين', en: 'Stance & Footwork' },
+        desc: {
+          ar: 'ضبط وقفة الملاكم، التوازن، والتحرك السريع للأمام والخلف والزوايا.',
+          en: 'Balanced boxing stance, distance management, and sharp directional angles.',
+        },
+      },
+      {
+        icon: 'boxing',
+        title: { ar: 'اللكمات والتشكيلات', en: 'Punches & Combinations' },
+        desc: {
+          ar: 'إتقان اللكمات الأساسية (الجب، الكروس، الهوك، الأبركت) وربطها بتوقيت دقيق.',
+          en: 'Mastering jab, cross, hook, and uppercut mechanics in fluid combinations.',
+        },
+      },
+      {
+        icon: 'shield',
+        title: { ar: 'الدفاع والتفادي', en: 'Defense & Head Movement' },
+        desc: {
+          ar: 'تغطية الحارس، تفادي اللكمات، والرد المضاد السريع بثبات وهدوء.',
+          en: 'Tight guard, slipping, rolling, and composed counter-punching reflexes.',
+        },
+      },
+      {
+        icon: 'award',
+        title: { ar: 'جولات الأكياس والميتس', en: 'Heavy Bag & Mitt Rounds' },
+        desc: {
+          ar: 'جولات عملية على أكياس الملاكمة وميتس المدرب لرفع القوة والتحمل البدني.',
+          en: 'Structured rounds on heavy bags and coach focus mitts to build power and stamina.',
+        },
+      },
+    ],
+  },
+};
+
 export const FAQS = [
   {
     q: {

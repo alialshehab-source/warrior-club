@@ -1,4 +1,4 @@
-import { mountPage, ICONS } from '../shell.js';
+import { mountPage, ICONS, renderBnplLogos } from '../shell.js';
 import { CLUB_CONFIG, submitLead, buildTrialWhatsAppUrl } from '../../config/integrations.js';
 
 function renderRegister(lang) {
@@ -8,8 +8,8 @@ function renderRegister(lang) {
     <section class="page-intro">
       <div class="container page-intro__inner">
         <div class="page-intro__copy">
-          <div class="meta-line" style="margin-bottom: 8px;">
-            <span class="gold-dot"></span>
+          <div class="offer-pill" style="margin-bottom: 10px;">
+            ${ICONS.gift}
             <span>${isAr ? 'عرض 3 أيام تجربة مجاناً' : '3-Day Free Trial Offer'}</span>
           </div>
           <h1 class="display-xl">${isAr ? 'سجل اهتمامك' : 'Register Your Interest'}</h1>
@@ -101,7 +101,7 @@ function renderRegister(lang) {
               </li>
               <li>
                 <span class="clean-list__title">${isAr ? 'التقسيط' : 'Installments'}</span>
-                <span class="clean-list__sub">${isAr ? 'تابي (Tabby) وتمارا (Tamara)' : 'Tabby & Tamara'}</span>
+                <span>${renderBnplLogos('sm')}</span>
               </li>
               <li>
                 <span class="clean-list__title">${isAr ? 'صوت المشترك' : 'Member Voice'}</span>

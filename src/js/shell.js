@@ -1,13 +1,8 @@
 import { getLang, toggleLang, onLangChange } from './i18n.js';
+import { ICONS, renderBnplLogos } from './icons.js';
 import { CLUB_CONFIG, submitLead, buildTrialWhatsAppUrl } from '../config/integrations.js';
 
-export const ICONS = {
-  menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`,
-  close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
-  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
-  plus: `<svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
-  whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.94 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.66 2.06 1.14 1.02 2.11 1.34 2.41 1.49.29.15.46.12.64-.07.17-.2.74-.86.94-1.16.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>`,
-};
+export { ICONS, renderBnplLogos };
 
 const NAV_ITEMS = [
   { id: 'home', href: './index.html', label: { ar: 'الرئيسية', en: 'Home' } },
@@ -96,7 +91,8 @@ function renderHeader(activePage, lang) {
             ${isAr ? 'EN' : 'عربي'}
           </button>
           <button type="button" id="header-trial-cta" class="btn btn--primary btn--sm" data-open-trial>
-            ${isAr ? '3 أيام تجربة' : '3-Day Trial'}
+            ${ICONS.gift}
+            <span>${isAr ? '3 أيام تجربة' : '3-Day Trial'}</span>
           </button>
           <button type="button" id="mobile-menu-btn" class="menu-toggle" aria-expanded="false" aria-label="${isAr ? 'القائمة' : 'Menu'}">
             ${ICONS.menu}
@@ -109,7 +105,8 @@ function renderHeader(activePage, lang) {
       ${navHtml}
       <div class="mobile-drawer__actions">
         <button type="button" class="btn btn--primary btn--full" data-open-trial>
-          ${isAr ? 'احصل على 3 أيام تجربة مجاناً' : 'Claim 3-Day Free Trial'}
+          ${ICONS.gift}
+          <span>${isAr ? 'احصل على 3 أيام تجربة مجاناً' : 'Claim 3-Day Free Trial'}</span>
         </button>
         <a class="btn btn--whatsapp btn--full" href="${CLUB_CONFIG.LINKS.whatsapp}" target="_blank" rel="noopener noreferrer">
           ${ICONS.whatsapp}
@@ -134,13 +131,14 @@ function renderFooter(lang) {
                 <span class="brand-mark__sub">${isAr ? 'سيهات · المنطقة الشرقية' : 'Saihat · Eastern Province'}</span>
               </span>
             </a>
-            <p class="muted" style="margin: 0; font-size: 0.86rem;">
+            <p class="muted" style="margin: 0 0 14px; font-size: 0.86rem;">
               ${
                 isAr
-                  ? 'ملاكمة · فنون قتالية مختلطة · مصارعة · BJJ No-Gi — رجال وأولاد فقط. متاح الاشتراك عبر تابي وتمارا.'
-                  : 'Boxing · MMA · Wrestling · BJJ No-Gi — Men & Boys Only. Tabby & Tamara installments available.'
+                  ? 'ملاكمة · فنون قتالية مختلطة · مصارعة · BJJ No-Gi — رجال وأولاد فقط.'
+                  : 'Boxing · MMA · Wrestling · BJJ No-Gi — Men & Boys Only.'
               }
             </p>
+            ${renderBnplLogos('sm')}
           </div>
 
           <div class="footer-cols">
@@ -152,7 +150,7 @@ function renderFooter(lang) {
             </div>
 
             <div class="footer-col">
-              <h3>${isAr ? 'التواصل والمنصات' : 'Social & Links'}</h3>
+              <h3>${isAr ? 'المنصات' : 'Social'}</h3>
               <ul class="footer-list">
                 <li><a href="${CLUB_CONFIG.LINKS.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                 <li><a href="${CLUB_CONFIG.LINKS.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a></li>
@@ -162,7 +160,7 @@ function renderFooter(lang) {
             </div>
 
             <div class="footer-col">
-              <h3>${isAr ? 'الموقع' : 'Location'}</h3>
+              <h3>${isAr ? 'الموقع والأوقات' : 'Location & Hours'}</h3>
               <ul class="footer-list">
                 <li><a href="${CLUB_CONFIG.LINKS.location}" target="_blank" rel="noopener noreferrer">${isAr ? 'سيهات — خرائط قوقل' : 'Saihat — Google Maps'}</a></li>
                 <li><a href="${CLUB_CONFIG.LINKS.whatsapp}" target="_blank" rel="noopener noreferrer" class="ltr-isolate tabular-nums">${CLUB_CONFIG.WHATSAPP_DISPLAY}</a></li>
@@ -174,7 +172,7 @@ function renderFooter(lang) {
 
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} WARRIOR CLUB KSA</span>
-          <span>Tabby · Tamara</span>
+          <span>${isAr ? 'متوفر الاشتراك عبر تابي وتمارا' : 'Tabby & Tamara Available'}</span>
         </div>
       </div>
     </footer>
@@ -191,18 +189,18 @@ function renderModals(lang) {
         </button>
 
         <div id="trial-modal-body">
-          <div class="meta-line" style="margin-bottom: 10px;">
-            <span class="gold-dot"></span>
+          <div class="offer-pill" style="margin-bottom: 12px;">
+            ${ICONS.gift}
             <span>${isAr ? 'عرض الزوار الجدد' : 'New Visitor Offer'}</span>
           </div>
           <h2 id="trial-modal-title" class="heading-md" style="margin-bottom: 8px;">
-            ${isAr ? 'جرب وارير كلوب 3 أيام مجاناً' : 'Try Warrior Club Free for 3 Days'}
+            ${isAr ? 'احصل على 3 أيام تجربة مجانية' : 'Get Your 3-Day Free Trial'}
           </h2>
           <p class="muted" style="margin: 0 0 20px; font-size: 0.9rem;">
             ${
               isAr
-                ? 'سجّل اسمك وبريدك الإلكتروني لتفعيل التجربة، ثم تواصل معنا مباشرة عبر واتساب لتأكيد أول حصة.'
-                : 'Enter your name and email to unlock your 3-day trial, then confirm your first session on WhatsApp.'
+                ? 'سجّل اسمك وبريدك الإلكتروني لتفعيل التجربة في الملاكمة أو الفنون القتالية، ثم تواصل معنا مباشرة عبر واتساب لتأكيد أول حصة.'
+                : 'Enter your name and email to unlock your 3-day trial in Boxing or MMA, then confirm your first session via WhatsApp.'
             }
           </p>
 
@@ -231,7 +229,7 @@ function renderModals(lang) {
               <div id="popup-error" class="form-error" aria-live="polite"></div>
 
               <button type="submit" id="popup-submit-btn" class="btn btn--primary btn--full">
-                ${isAr ? 'تفعيل عرض الـ 3 أيام' : 'Unlock 3-Day Free Trial'}
+                ${isAr ? 'تفعيل عرض الـ 3 أيام مجاناً' : 'Unlock 3-Day Free Trial'}
               </button>
             </div>
           </form>
@@ -370,7 +368,7 @@ function bindShellEvents(activePage) {
     if (!dismissed) {
       autoPopupTimer = setTimeout(() => {
         openTrialModal();
-      }, 6000);
+      }, 6500);
     }
   }
 }
